@@ -1,6 +1,6 @@
 {
   "name": "quantum-passport",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Post-quantum keys for Solana, Ethereum and Bitcoin wallets: ML-DSA-44 (FIPS 204) and SLH-DSA-SHA2-128s (FIPS 205) derived from a wallet signature, committed on-chain, and verifiable from public chain data.",
   "license": "Apache-2.0",
   "author": "Quantum Passport (https://quantpass.wtf)",

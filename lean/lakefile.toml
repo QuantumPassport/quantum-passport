@@ -1,0 +1,6 @@
+name = "QuantumPassport"
+version = "0.1.0"
+defaultTargets = ["QuantumPassport"]
+
+[[lean_lib]]
+name = "QuantumPassport"

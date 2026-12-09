@@ -51,7 +51,7 @@ The message is printable ASCII so hardware wallets can display it. It is frozen:
 | Ethereum | `personal_sign` (EIP-191) | 65 bytes: `r \|\| s \|\| v` | `r \|\| s'` |
 | Bitcoin | "Bitcoin Signed Message", compact ECDSA | 65 bytes: `header \|\| r \|\| s` (base64 in most wallets) | `r \|\| s'` |
 
-`s'` is `s` moved to the lower half of the secp256k1 order: if `s > n/2` then `s' = n - s`. Wallets that differ only in how they encode `s`, `v` or the header byte therefore derive the same keys. Signatures that are not 65-byte recoverable ECDSA (smart-contract wallets, BIP-322 witnesses) are not supported.
+`s'` is `s` moved to the lower half of the secp256k1 order: if `s > n/2` then `s' = n - s`. Wallets that differ only in how they encode `s`, `v` or the header byte therefore derive the same keys. [`lean/QuantumPassport/LowS.lean`](../lean/QuantumPassport/LowS.lean) proves that `s` and `n - s` give the same `s'`, and that no other valid `s` does. Signatures that are not 65-byte recoverable ECDSA (smart-contract wallets, BIP-322 witnesses) are not supported.
 
 The app requests the signature twice and continues only if both are byte-identical. Ed25519 is deterministic by construction and RFC 6979 makes ECDSA deterministic, so a mismatch means the wallet cannot recreate the same keys later.
 
@@ -105,7 +105,7 @@ node(a, b)    = SHA-256( utf8("QPASS-NODE-v1") || a || b )
 root          = node( leaf(1, pk_mldsa44), leaf(2, pk_slhdsa128s) )
 ```
 
-The Merkle tree is binary and an odd node is carried up unchanged, so further schemes can be added without changing the leaf format. The root is 32 bytes and is written in base58 (Bitcoin alphabet). The fingerprint shown to users is the first 8 bytes in upper-case hex, in groups of four.
+The Merkle tree is binary and an odd node is carried up unchanged, so further schemes can be added without changing the leaf format. [`lean/QuantumPassport/Commitment.lean`](../lean/QuantumPassport/Commitment.lean) proves that leaf and node inputs are domain-separated and injective, so two different pairs of public keys share a root only if SHA-256 has a collision. The root is 32 bytes and is written in base58 (Bitcoin alphabet). The fingerprint shown to users is the first 8 bytes in upper-case hex, in groups of four.
 
 ## 6. Registry memo
 
@@ -149,6 +149,8 @@ Valid transactions are applied in chain order (Solana: slot; Ethereum: block num
 - `revoke` marks the passport revoked, and is ignored before any commit.
 
 The registry treats a holder's latest commitment as current. Earlier commitments, with their blocks and times, remain in chain history.
+
+[`lean/QuantumPassport/Registry.lean`](../lean/QuantumPassport/Registry.lean) proves these rules' consequences: numbers are `1, 2, …, n` in order of first commit, no holder has two passports, a number never changes, a holder's latest commit is current, and revocations alone create nothing.
 
 ## 9. Proof of possession and backup file
 

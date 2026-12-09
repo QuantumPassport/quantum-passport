@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 (2026-12-09)
+
+- Lean 4 proofs in `lean/`, kernel-checked in CI: registry numbering, stability and rotation rules; domain separation and binding of the commitment; low-s normalization of ECDSA signatures. An audit in CI fails on `sorry`, `native_decide` or any axiom beyond Lean's standard three.
+- Tests that tie the Lean model to the TypeScript: shared constants, and identical results on the worked registry examples.
+
 ## 0.1.0 (2026-12-09)
 
 First public release of the Quantum Passport core.

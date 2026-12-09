@@ -14,6 +14,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-2f2a3a?style=flat-square" alt="License: Apache-2.0"></a>
   <img src="https://img.shields.io/badge/NIST-FIPS%20204%20%C2%B7%20FIPS%20205-2f2a3a?style=flat-square" alt="NIST FIPS 204 and FIPS 205">
   <img src="https://img.shields.io/badge/chains-SOL%20%C2%B7%20ETH%20%C2%B7%20BTC-2f2a3a?style=flat-square" alt="Solana, Ethereum, Bitcoin">
+  <a href="lean"><img src="https://img.shields.io/badge/proofs-Lean%204%20%C2%B7%20kernel--checked-2f2a3a?style=flat-square" alt="Proofs: Lean 4, kernel-checked"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A520-2f2a3a?style=flat-square" alt="Node 20 or later">
 </p>
 
@@ -22,6 +23,7 @@
   <a href="docs/specification.md">Specification</a> ·
   <a href="docs/security.md">Security model</a> ·
   <a href="docs/verify.md">Verify a passport</a> ·
+  <a href="lean">Lean proofs</a> ·
   <a href="https://x.com/QuantumPassport">X</a>
 </p>
 
@@ -71,7 +73,7 @@ npm install
 npm test
 ```
 
-The suite runs 88 tests: derivation on all three chains, key generation, the commitment, the encrypted backup format, the beacons, the registry readers and numbering rules, signature handling, exposure grading, and the frozen [known-answer vectors](test-vectors/v1.json).
+The suite runs 94 tests: derivation on all three chains, key generation, the commitment, the encrypted backup format, the beacons, the registry readers and numbering rules, signature handling, exposure grading, the frozen [known-answer vectors](test-vectors/v1.json), and the link between the code and the [Lean proofs](lean).
 
 ## Verify it yourself
 
@@ -149,6 +151,7 @@ src/
   cli.ts       the qpass verifier
   vectors/     known-answer vector computation
 test-vectors/  frozen derivation vectors (v1)
+lean/          Lean 4 proofs: registry rules, commitment binding, low-s normalization
 docs/          specification, security model, verification guide
 ```
 
@@ -158,10 +161,20 @@ docs/          specification, security model, verification guide
 
 The derivation is frozen per version. Changing one byte of the message or of a parameter would change every holder's keys, so changes ship as a new derivation version, never as an edit. The v1 message text predates the project's current wording and stays as it is for that reason.
 
+## Formal proofs
+
+[`lean/`](lean) holds Lean 4 proofs of the rules this repository implements. Lean's kernel checks all of them on every CI run.
+
+- **Registry.** Passport numbers are `1, 2, …, n` in the order of each wallet's first commit, no wallet holds two, and a number never changes: later transactions, key rotations and revocations never renumber anyone. A wallet's latest commit is its current one, and revocations alone never create a passport.
+- **Commitment.** Leaf and node inputs are domain-separated and injective, so two different pairs of public keys can share a root only if SHA-256 has a collision.
+- **Signatures.** Low-s normalization gives both encodings of an Ethereum or Bitcoin signature the same keys, and no other signature the same input.
+
+The proofs are about a Lean model of the TypeScript, not the TypeScript itself. [`src/lean-model.test.ts`](src/lean-model.test.ts) checks that the model's constants are the code's and that both give the same results on the same registry histories. No `sorry`, no `native_decide`, and no axioms beyond Lean's standard three: [`lean/scripts/axioms.lean`](lean/scripts/axioms.lean) enforces it in CI. What is and is not covered is listed in [lean/README.md](lean/README.md).
+
 ## Status
 
 - **Live on mainnet** on Solana, Ethereum and Bitcoin through [quantpass.wtf](https://quantpass.wtf).
-- **Not independently audited**, and neither is `@noble/post-quantum`, which provides the ML-DSA and SLH-DSA implementations.
+- **Not independently audited**, and neither is `@noble/post-quantum`, which provides the ML-DSA and SLH-DSA implementations. The [Lean proofs](lean) cover the registry rules, the commitment encoding and signature normalization, not the cryptographic libraries.
 - **It does not make a wallet quantum-proof.** Funds stay controlled by the wallet's classic key until a network adds post-quantum accounts. Each network decides when it switches. Solana's stated target for its post-quantum key registry is 31 March 2027, a target rather than a guarantee, and its specification is not yet published. Ethereum and Bitcoin have no post-quantum account type yet.
 - Read [docs/security.md](docs/security.md) for what the design protects against and what it does not.
 
