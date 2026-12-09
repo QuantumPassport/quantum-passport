@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "description": "Quantum Passport derivation v1 known-answer vectors. Test wallets only: their secret keys are published here, never use them for anything real.",
+  "vectors": [
+    {
+      "name": "solana-standard",
+      "chain": "sol",
+      "walletSecretKey": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+      "keySet": 1,
+      "passphrase": null,
+      "wallet": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+      "message": "Quantum Passport - post-quantum key derivation\n\nSign this only on the official Quantum Passport app.\nYour signature is used to create your post-quantum backup keys.\nAny site that gets this signature could recreate those keys.\n\nThis is not a transaction. It is free and moves no funds.\n\nWallet: 9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj\nKey set: 1\nVersion: 1",
+      "signature": "7f919c6fc26a5f263207eb234b2919ea141fecf756c1ecc59d240f19b0038992dc62a0f0b0c9f5cb4b18bd442907b64bcc42986667c3152e87c8de7466e6de02",
+      "derivationInput": "7f919c6fc26a5f263207eb234b2919ea141fecf756c1ecc59d240f19b0038992dc62a0f0b0c9f5cb4b18bd442907b64bcc42986667c3152e87c8de7466e6de02",
+      "master": "2baee602fa8d14a79931abd84e3af857598ee0b9236074d185a4e5c4e5d870e0",
+      "mldsa44": {
+        "seed": "74fb53ad54067ef4bbbdf375bcf0f2d4a23442e27f21d240748988ea11804b68",
+        "publicKeyBytes": 1312,
+        "publicKeySha256": "6edef432e53764032403db5806e080e5280e9b85268c3aaf496fd7b70760984d"
+      },
+      "slhdsa128s": {
+        "seed": "0f0b48a10b1b3330ac3b80bbaf9cd379552e074633f5f9089185cf013bee0036400016662d6acdfc7fc21c36f7d0ca58",
+        "publicKey": "400016662d6acdfc7fc21c36f7d0ca58a90f8c5246b6a27cae6c537e45699318"
+      },
+      "leaves": [
+        "e59ea704b24b7f32f5c2d421a0cea4b449a93a4215624aa31c6b39b09ead12cd",
+        "de91a473044d402eb284d6547fd33552905e6d496c1c8cfdab82a4c88f59d0b8"
+      ],
+      "root": "9a49cdd0ab8614b21f53ad99d21ee8f69a6fb77494b3dadbb680992c11df3a05",
+      "rootBase58": "BPH4NJUirwQDt8jj14yWsSqzjBe9GKFy4oXBCudXvvVJ",
+      "fingerprint": "9A49 CDD0 AB86 14B2",
+      "memo": "QPASS1|commit|ks1|BPH4NJUirwQDt8jj14yWsSqzjBe9GKFy4oXBCudXvvVJ"
+    },
+    {
+      "name": "solana-key-set-2",
+      "chain": "sol",
+      "walletSecretKey": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+      "keySet": 2,
+      "passphrase": null,
+      "wallet": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+      "message": "Quantum Passport - post-quantum key derivation\n\nSign this only on the official Quantum Passport app.\nYour signature is used to create your post-quantum backup keys.\nAny site that gets this signature could recreate those keys.\n\nThis is not a transaction. It is free and moves no funds.\n\nWallet: 9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj\nKey set: 2\nVersion: 1",
+      "signature": "d789db9e7b4590abff4b3593bb375541d0fd6b22c2b7c9c3ec59d4be7272df480857394c26707e36a6e9d45690787a3f11126400a350f9bef2cf884f226f5c0f",
+      "derivationInput": "d789db9e7b4590abff4b3593bb375541d0fd6b22c2b7c9c3ec59d4be7272df480857394c26707e36a6e9d45690787a3f11126400a350f9bef2cf884f226f5c0f",
+      "master": "ea5b343f952a80b2f548861f48279ce468b2e3b96fb2d096f79db8d06fb05890",
+      "mldsa44": {
+        "seed": "6d0e4a844ccbeb2fafb71cfa781dfa7b8ba7422a390bc66c52b45484b4e1eddf",
+        "publicKeyBytes": 1312,
+        "publicKeySha256": "21544a6b20eece583c5e738ca01b3d62d3a79bd3e4c1e58a55a9e214ce930118"
+      },
+      "slhdsa128s": {
+        "seed": "6ed1850a650da9d0c2898488d2833e111cb76044f9a3c2731a96f51d701bbc5a7e02c3d852b7e094f07b0e934cba284b",
+        "publicKey": "7e02c3d852b7e094f07b0e934cba284b13021c3ad08f680472623bbda0b37956"
+      },
+      "leaves": [
+        "140009a28741b6de1c6f3306f3afc3f425d34ccb276873f53ebb0891241c4dbe",
+        "af2c0ba77f798515078cbeb551866730823573f7d7b395e79b019fb34577b9d6"
+      ],
+      "root": "2d3a6ec9bc789cb4bd010d627b0c0da985bd55e111eafcaaed9a5acc8eba266d",
+      "rootBase58": "43Z2RsHwrcMCrtCVAojYeK8ozzV3WZ8vR2fT7t1SsFL8",
+      "fingerprint": "2D3A 6EC9 BC78 9CB4",
+      "memo": "QPASS1|commit|ks2|43Z2RsHwrcMCrtCVAojYeK8ozzV3WZ8vR2fT7t1SsFL8"
+    },
+    {
+      "name": "solana-hardened",
+      "chain": "sol",
+      "walletSecretKey": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+      "keySet": 1,
+      "passphrase": "correct horse battery",
+      "wallet": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+      "message": "Quantum Passport - post-quantum key derivation\n\nSign this only on the official Quantum Passport app.\nYour signature is used to create your post-quantum backup keys.\nAny site that gets this signature could recreate those keys.\n\nThis is not a transaction. It is free and moves no funds.\n\nWallet: 9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj\nKey set: 1\nVersion: 1",
+      "signature": "7f919c6fc26a5f263207eb234b2919ea141fecf756c1ecc59d240f19b0038992dc62a0f0b0c9f5cb4b18bd442907b64bcc42986667c3152e87c8de7466e6de02",
+      "derivationInput": "7f919c6fc26a5f263207eb234b2919ea141fecf756c1ecc59d240f19b0038992dc62a0f0b0c9f5cb4b18bd442907b64bcc42986667c3152e87c8de7466e6de02",
+      "master": "177300bc126ea4684908786079ed1a2c886c0cfe1796be95a49338a6892b3253",
+      "mldsa44": {
+        "seed": "889d1d6efe779adb36a83f512cbea36e60e873663537d84f33a047718e5bbe5b",
+        "publicKeyBytes": 1312,
+        "publicKeySha256": "ce122aa488c1819ae6d9a35b98fcda9840bf7a0a45b673edff59e63483926317"
+      },
+      "slhdsa128s": {
+        "seed": "294cc3a6a063bb637eb25431e389560b5be90a687c0d8103eb4c21579a01d8e8d2f8b4a52afc0f1f9e755af097f8ae6e",
+        "publicKey": "d2f8b4a52afc0f1f9e755af097f8ae6e2cbd2d0ef2e6455cb9a0447e0b332a33"
+      },
+      "leaves": [
+        "3b86e3e3de49cb86b861058a14203880192d7ff7048e6e3ec343c90d03dca7b1",
+        "2d64af3622ee68a39d1f5dcabe130be2e256a13fd29fe03d856e1dc5e32e3fc8"
+      ],
+      "root": "f9c3c92fd41898fb0f65b8e1d6290c73b343686b2fb32a1039ebdea266024edc",
+      "rootBase58": "HoyfuUoUT4EzLwCpkAVbgJRHTve8oDcXBESZPYmjkEwu",
+      "fingerprint": "F9C3 C92F D418 98FB",
+      "memo": "QPASS1|commit|ks1|HoyfuUoUT4EzLwCpkAVbgJRHTve8oDcXBESZPYmjkEwu"
+    },
+    {
+      "name": "ethereum",
+      "chain": "eth",
+      "walletSecretKey": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+      "keySet": 1,
+      "passphrase": "7KQM-3XW9-HT2R-D8NV-P4CJ",
+      "wallet": "0x6370eF2f4Db3611D657b90667De398a2Cc2a370C",
+      "message": "Quantum Passport - post-quantum key derivation\n\nSign this only on the official Quantum Passport app.\nThis signature and your passphrase together create\nyour post-quantum backup keys.\n\nThis is not a transaction. It is free and moves no funds.\n\nChain: Ethereum\nWallet: 0x6370eF2f4Db3611D657b90667De398a2Cc2a370C\nKey set: 1\nVersion: 1",
+      "signature": "34debae50991f16fe2ea6792f79369b0433f3119070d0bf562539cbda171f6f40416cef09751d4f5368daa46c96533ac64bba4afb486547e86ead7127e5af2c51c",
+      "derivationInput": "34debae50991f16fe2ea6792f79369b0433f3119070d0bf562539cbda171f6f40416cef09751d4f5368daa46c96533ac64bba4afb486547e86ead7127e5af2c5",
+      "master": "b35c90899bee3257890da728e69601b171681d6bbe3106d77dd7742b30c1088d",
+      "mldsa44": {
+        "seed": "36529359492be36612311fc649e18327cf872f7dcea537e2844ddcbe8eae5fdc",
+        "publicKeyBytes": 1312,
+        "publicKeySha256": "b7efaf4239e0b091706a1346fef217556bd0979729fb72320d85cdb9403b0843"
+      },
+      "slhdsa128s": {
+        "seed": "68e1ebe47db5f847e28b748777fbdf18750ac799b9ca539d5984a00cf20be41813136ca0bd80cf542cc9fcb9b63f87bd",
+        "publicKey": "13136ca0bd80cf542cc9fcb9b63f87bd86c6d92e37c083eceb4cbc55a3090a43"
+      },
+      "leaves": [
+        "28a400ae626a3b9b6a9a5590eef975d2c7d607c4b3bb36cd3b2b8b8e6f512af7",
+        "3a11f68b19bbe2511eb53bde6976ea011f41516b235aa49cf740dec9f226852b"
+      ],
+      "root": "ecc766619edbc856199c2b8a8e575a2f18b516e913456423109d66a7447a409a",
+      "rootBase58": "GwHZtKDAHbybb9xMdWKFcNzpTbnjmC5BqmEZGbhSRC4H",
+      "fingerprint": "ECC7 6661 9EDB C856",
+      "memo": "QPASS1|commit|ks1|GwHZtKDAHbybb9xMdWKFcNzpTbnjmC5BqmEZGbhSRC4H"
+    },
+    {
+      "name": "bitcoin-p2wpkh",
+      "chain": "btc",
+      "walletSecretKey": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+      "keySet": 1,
+      "passphrase": "7KQM-3XW9-HT2R-D8NV-P4CJ",
+      "wallet": "bc1qtp7fhly84qm6q4hhzmp0nh5frtdugmys2sa75y",
+      "message": "Quantum Passport - post-quantum key derivation\n\nSign this only on the official Quantum Passport app.\nThis signature and your passphrase together create\nyour post-quantum backup keys.\n\nThis is not a transaction. It is free and moves no funds.\n\nChain: Bitcoin\nWallet: bc1qtp7fhly84qm6q4hhzmp0nh5frtdugmys2sa75y\nKey set: 1\nVersion: 1",
+      "signature": "J4FWMehmjyc3k7UV0+IMNO07l0H5cp35ovFN5voWi/58KCrl+7MAgJDrZdYutkgTczBP7dBHk0TbVldJt8XYFAk=",
+      "derivationInput": "815631e8668f273793b515d3e20c34ed3b9741f9729df9a2f14de6fa168bfe7c282ae5fbb3008090eb65d62eb6481373304fedd0479344db565749b7c5d81409",
+      "master": "54500e0992ed924ccc65dfb6997d43d65ecbf2e6cd28979691802b39679a71dc",
+      "mldsa44": {
+        "seed": "901670afda2f3d58e81f81d00e30c5e00d8277fd469ab7c55fc03b8c63207506",
+        "publicKeyBytes": 1312,
+        "publicKeySha256": "7092095c2f63edf51ec163e935acdc0fa507e793c82abde2de9e848273176a91"
+      },
+      "slhdsa128s": {
+        "seed": "3298d343c7f4ea26941ed72b57910d7264e1ee904644796aee695800077e06fd978ad97316366603bb855d516178085c",
+        "publicKey": "978ad97316366603bb855d516178085c4f4e4c46a3fe9383d9fba3318823bfef"
+      },
+      "leaves": [
+        "1591bc80b09edda1c35d9c0a773bab83cc9a48395205bdb69d5959b3e1715510",
+        "83387105bd6972abcdb30830819fff577fd6d482c4b437e1c4a38bd90d3edc40"
+      ],
+      "root": "936cd6e68e51fcd98bb21341ccf67d0c1464d2ce123825194cc30c85b0cc49e0",
+      "rootBase58": "AvVC1Gz8q3joha17rxz4LuXcFKiLkDX18NbR37pUy3ro",
+      "fingerprint": "936C D6E6 8E51 FCD9",
+      "memo": "QPASS1|commit|ks1|AvVC1Gz8q3joha17rxz4LuXcFKiLkDX18NbR37pUy3ro"
+    }
+  ]
+}

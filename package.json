@@ -1,0 +1,65 @@
+{
+  "name": "quantum-passport",
+  "version": "0.1.0",
+  "description": "Post-quantum keys for Solana, Ethereum and Bitcoin wallets: ML-DSA-44 (FIPS 204) and SLH-DSA-SHA2-128s (FIPS 205) derived from a wallet signature, committed on-chain, and verifiable from public chain data.",
+  "license": "Apache-2.0",
+  "author": "Quantum Passport (https://quantpass.wtf)",
+  "homepage": "https://quantpass.wtf",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QuantumPassport/quantum-passport.git"
+  },
+  "bugs": {
+    "url": "https://github.com/QuantumPassport/quantum-passport/issues"
+  },
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "ml-dsa",
+    "slh-dsa",
+    "fips-204",
+    "fips-205",
+    "solana",
+    "ethereum",
+    "bitcoin",
+    "wallet",
+    "quantum"
+  ],
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "qpass": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "qpass": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.5.0",
+    "@noble/hashes": "^2.5.0",
+    "@noble/post-quantum": "0.7.1",
+    "@solana/web3.js": "^1.99.0",
+    "bs58": "^6.0.0",
+    "buffer": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
